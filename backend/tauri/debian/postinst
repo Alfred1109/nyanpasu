@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+if [ "${1:-}" = configure ] && command -v systemctl >/dev/null 2>&1; then
+    python3 /usr/lib/nyanpasu/migrate-service-v2.py
+fi
