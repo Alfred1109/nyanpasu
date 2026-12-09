@@ -37,6 +37,8 @@ export async function generateLatestVersion() {
   await fs.ensureDir(MANIFEST_DIR)
   // If no changes, skip writing manifest
   const previousManifest = (await fs.readJSON(MANIFEST_VERSION_PATH)) || {}
+  // Service updates require validating the desktop IPC contract first.
+  if (previousManifest.service) manifest.service = previousManifest.service
 
   delete previousManifest.updated_at
 

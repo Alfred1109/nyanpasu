@@ -1,8 +1,8 @@
 {
   "manifest_version": 1,
   "latest": {
-    "mihomo": "v1.19.32",
-    "mihomo_alpha": "alpha-301d580",
+    "mihomo": "v1.19.34",
+    "mihomo_alpha": "alpha-8800161",
     "clash_premium": "2023-09-05-gdcc8d87"
   },
   "arch_template": {
@@ -43,17 +43,31 @@
       "linux-armv7hf": "clash-linux-armv7-n{}.gz"
     }
   },
-  "updated_at": "2026-10-10T19:55:33.315687+00:00",
   "mihomo_asset_sha256": {
-    "mihomo-darwin-amd64-v1-v1.19.32.gz": "f6eef841308b682e48f9c3e4740af42f5644a53d2f18c4d4bf1ee6f8a7af7c8b",
-    "mihomo-darwin-arm64-v1.19.32.gz": "3312a6780652c622890fd4357c6a853bbf865464fd047ac7b7f52dab8de18652",
-    "mihomo-linux-386-v1.19.32.gz": "d9e27bfd2ffa5f71079d6addf52adc075701e8cb33012022392a8243d9663939",
-    "mihomo-linux-amd64-v1-v1.19.32.gz": "306f81e723e60ce6b828899a6fe83e1d00e9ecefb2dc8d4d849312a5bc00efdc",
-    "mihomo-linux-arm64-v1.19.32.gz": "9dd862e28b46ff7d775f169cceebc28deccaa0a9e804237d421cd2571e0caba0",
-    "mihomo-linux-armv5-v1.19.32.gz": "f0e90b3cdd957c8e8bd6e5ff515d7bf310452734af15c90fdda4f6fc212689a0",
-    "mihomo-linux-armv7-v1.19.32.gz": "f622cbe903ba1a11d30e9071d1c5373929c675b854856ff3e7f977255a25bb66",
-    "mihomo-windows-386-v1.19.32.zip": "2fb4cfe1552e74eb1b2a0b98ec334041286a0de2ca01ca1ae16b4bf179c09b3f",
-    "mihomo-windows-amd64-v1-v1.19.32.zip": "00549b347d8e124600e46cac67d59293358454f465e9d86d2511567da56b7029",
-    "mihomo-windows-arm64-v1.19.32.zip": "7a4f6e58af9a120920935f2150cf642d945085fdb3e753314505b334234e1d1e"
+    "mihomo-darwin-amd64-v1-v1.19.34.gz": "84af3a9ffd4699e02f14b89859c58b4fc380f6a2135037c6e88e6822347ae657",
+    "mihomo-darwin-arm64-v1.19.34.gz": "1a7a20eca63fbbaec90137717465bfde488d0db2a3a79b8fadebf9b2545b6e4c",
+    "mihomo-linux-386-v1.19.34.gz": "035c37e926a396bffacf4109caab451df891b8c32978238f3757e2b788715287",
+    "mihomo-linux-amd64-v1-v1.19.34.gz": "0c07340a01408d033dda4088ea2a4c1e4d82aeed7b2f84f7c046e93b6ff3290c",
+    "mihomo-linux-arm64-v1.19.34.gz": "daaf78a6240a282cdfd75bcbf98fe321f6bd52765cc29e79f344191198f0b50f",
+    "mihomo-linux-armv5-v1.19.34.gz": "ff8aad1070774531e42e84edf60634ec9f24945d71caf9806da7788cf85c849d",
+    "mihomo-linux-armv7-v1.19.34.gz": "aa5e51572e29ce22ace7b6e28e611e1f1f635210d76420d161ce12a5431bf93e",
+    "mihomo-windows-386-v1.19.34.zip": "af003e9d42dd19724cabb8c1acc7cd9315406b09abc6e92d6f274fbdccffff4d",
+    "mihomo-windows-amd64-v1-v1.19.34.zip": "703e325bfeee582f874b06d054eaae55ab7c194645d1835411685aafa85da5ea",
+    "mihomo-windows-arm64-v1.19.34.zip": "076cb04a21377675bcf009b8d1dd83006ce2464aa537e37bce1faf6d3504f554"
+  },
+  "updated_at": "2026-12-09T18:08:56.126Z",
+  "service": {
+    "version": "v2.0.5",
+    "repository": "libnyanpasu/nyanpasu-runtime",
+    "asset_sha256": {
+      "nyanpasu-service-aarch64-apple-darwin.tar.gz": "a119d9dc3b9557ae8508aef70e81536b475726a91a088ef548364622dda5b668",
+      "nyanpasu-service-aarch64-pc-windows-msvc.zip": "2058c561009ea4a695e7331ab3284cd893961274a00900c6909d52ca161044f6",
+      "nyanpasu-service-aarch64-unknown-linux-gnu.tar.gz": "5bd0f93d80959e0a67368d609c6ddf5f458a2bde0427914f3a592b5d9751cd43",
+      "nyanpasu-service-aarch64-unknown-linux-musl.tar.gz": "760f6be16cf61140ea369d255946e014ee3f5f46c5b0f7b7058fdbea9b2d918c",
+      "nyanpasu-service-x86_64-apple-darwin.tar.gz": "dd941cf155af83e49f51b54d89d0eae6d4bdb57bff4e42388e72a0db17fe87f8",
+      "nyanpasu-service-x86_64-pc-windows-msvc.zip": "48b3dec5c40589053c7ff7b254ef5dabcd90afbaabe48b8ba4eec827df0728bf",
+      "nyanpasu-service-x86_64-unknown-linux-gnu.tar.gz": "006f853c8aa65d4bf59290f480e4aa1e4566b6550c93cc8470254fe14d118cc0",
+      "nyanpasu-service-x86_64-unknown-linux-musl.tar.gz": "488017e668af3a8ee4d9de02977cab28db91e409b02e4f72c6cc210e4691c4be"
+    }
   }
 }

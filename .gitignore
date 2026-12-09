@@ -1,6 +1,6 @@
 node_modules
 .run/
-output/playwright/
+output/
 .DS_Store
 dist
 dist-ssr
@@ -30,3 +30,6 @@ manifest/site/updater/*
 *.module.d.scss.ts
 
 /backend/rustc-ice-*.txt
+
+# Standalone upstream checkout kept locally; packaged runtime assets come from the manifest.
+/backend/nyanpasu-runtime/

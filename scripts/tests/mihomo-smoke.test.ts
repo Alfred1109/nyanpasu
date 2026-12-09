@@ -6,6 +6,7 @@ import net from 'node:net'
 import path from 'node:path'
 import { test } from 'node:test'
 import { promisify } from 'node:util'
+import versionManifest from '../../manifest/version.json'
 
 const exec = promisify(execFile)
 const project = process.cwd()
@@ -130,7 +131,7 @@ test(
         env: { ...process.env, NYANPASU_CORE_CONFIG: config },
       })
       const version = await request('/version')
-      assert.equal(version.version, 'v1.19.32')
+      assert.equal(version.version, versionManifest.latest.mihomo)
       const snapshot = await request(`/proxies/${group}`)
       assert.equal(snapshot.testUrl, testUrl)
       assert.equal(snapshot.expectedStatus, '204')

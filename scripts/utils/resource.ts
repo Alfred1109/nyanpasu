@@ -14,7 +14,7 @@ import { BinInfo, SupportedArch } from '../types'
 import { getProxyAgent } from './'
 import { consola } from './logger'
 
-const SERVICE_REPO = 'libnyanpasu/nyanpasu-service'
+const SERVICE_REPO = versionManifest.service.repository
 
 type NodeArch = NodeJS.Architecture | 'armel'
 
@@ -352,17 +352,23 @@ export const getNyanpasuServiceInfo = async ({
   const name = `nyanpasu-service`
   const isWin = sidecarHost.includes('windows')
   const urlExt = isWin ? 'zip' : 'tar.gz'
-  // first we had to get the latest tag
-  const version = await getNyanpasuServiceLatestVersion()
+  // Package only the service version whose IPC compatibility was validated.
+  const version = versionManifest.service.version
   const downloadURL = `https://github.com/${SERVICE_REPO}/releases/download/${version}/${name}-${sidecarHost}.${urlExt}`
   const exeFile = `${name}${isWin ? '.exe' : ''}`
   const tmpFile = `${name}-${sidecarHost}.${urlExt}`
   const targetFile = `nyanpasu-service-${sidecarHost}${isWin ? '.exe' : ''}`
+  const sha256 =
+    versionManifest.service.asset_sha256[
+      tmpFile as keyof typeof versionManifest.service.asset_sha256
+    ]
+  if (!sha256) throw new Error(`Missing official service SHA256 for ${tmpFile}`)
   return {
     name: 'nyanpasu-service',
     targetFile,
     exeFile,
     tmpFile,
     downloadURL,
+    sha256,
   }
 }

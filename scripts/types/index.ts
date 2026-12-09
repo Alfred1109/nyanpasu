@@ -46,5 +46,10 @@ export interface ManifestVersion {
   latest: { [K in SupportedCore]: string }
   arch_template: { [K in SupportedCore]: ArchMapping }
   mihomo_asset_sha256?: Record<string, string>
+  service?: {
+    version: string
+    repository: string
+    asset_sha256: Record<string, string>
+  }
   updated_at: string // ISO 8601
 }

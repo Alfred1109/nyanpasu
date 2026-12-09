@@ -1,6 +1,8 @@
 [workspace]
 resolver = "2"
 members = ["tauri", "boa_utils", "nyanpasu-macro", "nyanpasu-egui"]
+# 服务 v2 自带工作区，不能并进这里。
+exclude = ["nyanpasu-runtime"]
 
 [patch.crates-io]
 tray-icon = { git = "https://github.com/tauri-apps/tray-icon.git", rev = "34a3442" }
@@ -24,6 +26,7 @@ reqwest = { version = "0.12", default-features = false, features = [
   "rustls-tls",
 ] }
 tokio = { version = "1", features = ["full"] }
+# Keep the desktop's existing IPC/type contract; service v2 retains these wire endpoints.
 nyanpasu-utils = { git = "https://github.com/LibNyanpasu/nyanpasu-utils.git", features = [
   "specta",
 ] }
