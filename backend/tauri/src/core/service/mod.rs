@@ -4,6 +4,7 @@ use nyanpasu_ipc::types::StatusInfo;
 
 use crate::{config::Config, utils::dirs::app_install_dir};
 
+pub(crate) mod config;
 pub mod control;
 pub mod ipc;
 

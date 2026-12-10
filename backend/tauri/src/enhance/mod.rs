@@ -1,6 +1,7 @@
 mod chain;
 mod field;
 mod merge;
+mod safety;
 mod script;
 mod tun;
 mod utils;
@@ -171,7 +172,13 @@ pub async fn enhance() -> anyhow::Result<(Mapping, Vec<String>, PostProcessingOu
     config = use_whitelist_fields_filter(config, &clash_fields, enable_filter);
     config = use_tun(config, enable_tun);
     config = use_include_all_proxy_groups(config);
-    config = use_cache(config);
+    config = safety::apply(
+        config,
+        matches!(
+            clash_core.unwrap_or_default(),
+            ClashCore::Mihomo | ClashCore::MihomoAlpha
+        ),
+    )?;
     config = use_sort(config, enable_filter);
 
     let logs = Vec::new(); // Simplified - no advice in extreme cleanup version
@@ -272,48 +279,9 @@ fn use_include_all_proxy_groups(mut config: Mapping) -> Mapping {
     config
 }
 
-fn use_cache(mut config: Mapping) -> Mapping {
-    if !config.contains_key("profile") {
-        tracing::debug!("Don't detect profile, set default profile for memorized profile");
-        let mut profile = Mapping::new();
-        profile.insert("store-selected".into(), true.into());
-        // Disable fake-ip store, due to the slow speed.
-        // each dns query should indirect to the file io, which is very very slow.
-        profile.insert("store-fake-ip".into(), false.into());
-        config.insert("profile".into(), profile.into());
-    }
-    config
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
-
-    #[test]
-    fn test_use_cache() {
-        let config = Mapping::new();
-        dbg!(&config);
-        let config = use_cache(config);
-        dbg!(&config);
-        assert!(config.contains_key("profile"));
-
-        let mut config = Mapping::new();
-        let mut profile = Mapping::new();
-        profile.insert("do-not-override".into(), true.into());
-        config.insert("profile".into(), profile.into());
-        dbg!(&config);
-        let config = use_cache(config);
-        dbg!(&config);
-        assert!(config.contains_key("profile"));
-        assert!(
-            config
-                .get("profile")
-                .unwrap()
-                .as_mapping()
-                .unwrap()
-                .contains_key("do-not-override")
-        );
-    }
 
     #[test]
     fn test_use_include_all_proxy_groups() {

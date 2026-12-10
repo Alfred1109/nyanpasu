@@ -73,7 +73,15 @@ def inside(test_binary, host_mount, host_network, package_root):
                     except OSError:
                         time.sleep(0.1)
                 raise RuntimeError('isolated service socket did not become ready')
-            # Reproduce an existing v1 service, then run the exact deb migration.
+            # Rehearse the installed service and the exact deb migration.
+            installed_version = subprocess.run(
+                ['/usr/bin/nyanpasu-service', '--version'], capture_output=True, text=True, check=True,
+            ).stdout
+            installed_v1 = installed_version.splitlines()[0].split()[1].lstrip('v').startswith('1.')
+            if not installed_v1:
+                # A current workstation already has v2 installed. Rehearse its
+                # existing owner binding without touching the host's binding.
+                migration.migrate_binding(root / 'config', root / 'data')
             server = launch('/usr/bin/nyanpasu-service')
             real_run = subprocess.run
             restarts = 0
@@ -102,7 +110,7 @@ def inside(test_binary, host_mount, host_network, package_root):
                     return subprocess.CompletedProcess(command, 0)
                 return real_run(command, **kwargs)
             try:
-                assert wait_ready()['version'].startswith('1.')
+                assert wait_ready()['version'].lstrip('v').startswith('1.' if installed_v1 else '2.')
                 migration.request('/core/start', {'core_type': {'clash': 'mihomo'}, 'config_file': str(config)})
                 assert migration.request('/status')['core_infos']['state'] == 'Running'
                 assert migration.server_arguments(unit) == (root / 'config', root / 'data')
@@ -129,12 +137,16 @@ def inside(test_binary, host_mount, host_network, package_root):
                 assert binding.read_bytes() == before
                 migration.request('/core/stop', {})
                 env = dict(os.environ, NYANPASU_COMPAT_CONFIG=str(config),
-                           NYANPASU_COMPAT_CONTROLLER='http://127.0.0.1:17892')
-                subprocess.run([
-                    str(Path(test_binary).resolve()), '--ignored', '--exact',
-                    'packaged_service_accepts_existing_desktop_client', '--nocapture',
-                ], env=env, check=True, timeout=45)
-                print('Verified: v1-to-v2 deb migration, restored core, existing desktop IPC, hot reload, stop')
+                           NYANPASU_COMPAT_CONTROLLER='http://127.0.0.1:17892',
+                           NYANPASU_COMPAT_MIHOMO=str(binary('mihomo').resolve()),
+                           NYANPASU_ISOLATED_SMOKE='1',
+                           NYANPASU_FAKEIP_SMOKE_SCRIPT=str(project / 'scripts/tests/fake-ip-smoke.py'))
+                for test in ['packaged_service_accepts_existing_desktop_client',
+                             'packaged_core_preserves_fake_ip_across_restart']:
+                    subprocess.run([
+                        str(Path(test_binary).resolve()), '--ignored', '--exact', test, '--nocapture',
+                    ], env=env, check=True, timeout=60)
+                print('Verified: migration, managed config snapshot, Fake-IP restart persistence, offline HTTPS, cleanup')
             except Exception:
                 log.flush()
                 log.seek(0)

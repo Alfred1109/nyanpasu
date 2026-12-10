@@ -748,6 +748,21 @@ impl CoreManager {
         let path = Config::generate_file(ConfigType::Run)?;
         let path = dirs::path_to_str(&path)?;
 
+        let managed = {
+            let instance = self.instance.lock();
+            matches!(
+                instance.as_ref().map(|instance| instance.run_type()),
+                Some(RunType::Service)
+            )
+        };
+        if managed {
+            let core = Config::verge().latest().clash_core.unwrap_or_default();
+            let config = tokio::fs::read_to_string(path).await?;
+            crate::core::service::config::reconcile(&(&core).into(), config).await?;
+            Config::runtime().apply();
+            return Ok(());
+        }
+
         // 发送请求 发送5次
         for i in 0..5 {
             match api::put_configs(path).await {
